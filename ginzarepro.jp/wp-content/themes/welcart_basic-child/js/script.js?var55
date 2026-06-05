@@ -1,0 +1,272 @@
+jQuery(function ($) {
+
+
+  $(".drawer-icon,.drawer-mask").on("click", function (e) {
+    e.preventDefault();
+    $('.drawer-icon').toggleClass('is-active');
+    $('.drawer-content').toggleClass('is-active');
+    $('.drawer-mask').toggleClass('is-active');
+    return false;
+  });
+
+});
+
+jQuery(function ($) {
+
+  $('.drawer-icon-nav ul li a').on('click', function (event) {
+    $('.drawer-icon').trigger('click');
+  });
+});
+
+
+jQuery(function ($) {
+  $('.column-slider').slick({
+    infinite: true,        // ループ
+    dots: true,            // ドット表示
+    arrows: false,         // 矢印非表示
+    slidesToShow: 3,       // PCでは3枚
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 900,   // 900px以下
+        settings: {
+          slidesToShow: 1, // 1枚表示
+        }
+      }
+    ]
+  });
+});
+jQuery(function ($) {
+  $('.column-slider2').slick({
+    infinite: true,        // ループ
+    dots: true,            // ドット表示
+    arrows: true,         // 矢印非表示
+    slidesToShow: 1,       // PCでは3枚
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 900,   // 900px以下
+        settings: {
+          slidesToShow: 1, // 1枚表示
+        }
+      }
+    ]
+  });
+});
+
+jQuery(function ($) {
+  // スクロール量で表示・非表示を切り替え
+  const $totop = $('.totop');
+  $totop.hide();
+
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 200) {
+      $totop.fadeIn();
+    } else {
+      $totop.fadeOut();
+    }
+  });
+
+  // クリックでスムーズスクロール
+  $totop.find('a').click(function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, 600, 'swing');
+  });
+});
+
+
+
+jQuery(function ($) {
+  // 初期状態：本文を隠す
+  $('.checkList__list__item--hide').hide();
+
+  // 質問要素にアクセシビリティ属性を付与
+  $('.checkList__list__item--question')
+    .attr({ 'role': 'button', 'tabindex': '0', 'aria-expanded': 'false' });
+
+  // 設定：trueで「1つ開いたら他は閉じる」
+  const singleOpen = false;
+
+  function toggleItem($q) {
+    const $item = $q.closest('.checkList__list__item');
+    const $body = $item.find('.checkList__list__item--hide');
+    const isOpen = $q.attr('data-toggle') === 'true';
+
+    if (singleOpen) {
+      // 自分以外を閉じる
+      $('.checkList__list__item--question').not($q)
+        .attr({ 'data-toggle': 'false', 'aria-expanded': 'false' })
+        .removeClass('is-open')
+        .closest('.checkList__list__item')
+        .find('.checkList__list__item--hide').stop(true, true).slideUp(200);
+    }
+
+    // 開いている場合は閉じる
+    if (isOpen) {
+      $q.attr({ 'data-toggle': 'false', 'aria-expanded': 'false' }).removeClass('is-open');
+      $body.stop(true, true).slideUp(200);
+    } else {
+      // 閉じている場合は開く
+      $q.attr({ 'data-toggle': 'true', 'aria-expanded': 'true' }).addClass('is-open');
+      $body.stop(true, true).slideDown(200);
+    }
+  }
+
+  // クリックで開閉
+  $(document).on('click', '.checkList__list__item--question', function (e) {
+    e.preventDefault();
+    toggleItem($(this));
+  });
+
+  // Enter / Space でも開閉
+  $(document).on('keydown', '.checkList__list__item--question', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleItem($(this));
+    }
+  });
+});
+
+
+jQuery(function ($) {
+  var $toc = $('#ez-toc-container');
+  var $nav = $toc.children('nav');
+
+  // nav が無ければ何もしない
+  if (!$toc.length || !$nav.length) return;
+
+  // ▼ ez-toc が勝手に付けた click を一旦解除（これが邪魔してることが多い）
+  $('.ez-toc-title-toggle a, .ez-toc-title').off('click');
+
+  // ▼ 初期状態：開いていてほしいので、強制的に開いた状態にそろえる
+  $toc.removeClass('toc-closed');
+  $nav.show();
+
+  // ▼ タイトル部分 or トグルアイコンをクリックで開閉
+  $(document).on('click', '.ez-toc-title-toggle a, .ez-toc-title', function (e) {
+    e.preventDefault();
+
+    var isVisible = $nav.is(':visible');
+
+    if (isVisible) {
+      // 開いている → 閉じる
+      $nav.stop(true, true).slideUp(200, function () {
+        $toc.addClass('toc-closed');
+      });
+    } else {
+      // 閉じている → 開く
+      $nav.stop(true, true).slideDown(200, function () {
+        $toc.removeClass('toc-closed');
+      });
+    }
+  });
+});
+
+
+jQuery(function ($) {
+
+  // 初期：active 以外の中身を非表示にしておく
+  $('.js-tab').each(function () {
+    $(this).find('.js-tab-content').not('.active').hide();
+  });
+
+  // タブクリックで切り替え
+  $(document).on('click', '.js-tab .js-tab-trigger', function (e) {
+    e.preventDefault();
+
+    var $trigger = $(this);
+    var $tabWrap = $trigger.closest('.js-tab');        // このタブグループ
+    var targetId = $trigger.attr('href');              // 例: "#record_content01"
+
+    // タブのactive切り替え
+    $tabWrap.find('.js-tab-trigger').removeClass('active');
+    $trigger.addClass('active');
+
+    // コンテンツのactive切り替え
+    $tabWrap.find('.js-tab-content').removeClass('active').hide();
+    $tabWrap.find(targetId).addClass('active').show();
+  });
+
+});
+
+
+jQuery(function ($) {
+
+  // slick の設定をまとめておく
+  var recordSliderOptions = {
+    slidesToShow: 1,      // 1枚表示
+    slidesToScroll: 1,    // 1枚ずつスクロール
+    arrows: true,         // 矢印表示
+    dots: true,
+    infinite: true,       // ★ ここを true にするとループ
+  
+    adaptiveHeight: true  // 各スライドの高さに合わせる
+  };
+
+  // ★ ① 初期表示中のタブ内だけ slick 初期化
+  $('.js-tab-content.active .case_photos').each(function () {
+    $(this).slick(recordSliderOptions);
+  });
+
+  // ★ ② タブ切り替え処理（ここで slick を初期化 or 再レイアウト）
+  $(document).on('click', '.js-tab .js-tab-trigger', function (e) {
+    e.preventDefault();
+
+    var $trigger = $(this);
+    var $tabWrap = $trigger.closest('.js-tab');
+    var targetId = $trigger.attr('href'); // 例: "#record_content02"
+
+    // タブボタンの active 切り替え
+    $tabWrap.find('.js-tab-trigger').removeClass('active');
+    $trigger.addClass('active');
+
+    // タブコンテンツの active 切り替え
+    $tabWrap.find('.js-tab-content').removeClass('active').hide();
+    var $targetContent = $tabWrap.find(targetId);
+    $targetContent.addClass('active').show();
+
+    // ★ ここがポイント：表示されたタブ内の .case_photos に対して slick を整える
+    $targetContent.find('.case_photos').each(function () {
+      var $slider = $(this);
+
+      if ($slider.hasClass('slick-initialized')) {
+        // すでに slick 済みなら位置だけ再計算
+        $slider.slick('setPosition');
+      } else {
+        // 初めて表示されたタブならここで slick 初期化
+        $slider.slick(recordSliderOptions);
+      }
+    });
+  });
+
+});
+
+
+// ① 先に即非表示（jQuery待たない）
+//   ※この <script> をメニューより後、できればheadでdefer無し or メニュー直後に置くと最強
+jQuery(function ($) {
+  $('.header-parent').each(function () {
+    const $parent = $(this);
+    const $child  = $parent.next('.header-child');
+    if (!$child.length) return;
+
+    let timer;
+
+    const open = () => {
+      clearTimeout(timer);
+      $child.addClass('is-open');
+    };
+
+    const close = () => {
+      timer = setTimeout(() => {
+        $child.removeClass('is-open');
+      }, 100);
+    };
+
+    $parent.on('mouseenter', open);
+    $parent.on('mouseleave', close);
+    $child.on('mouseenter', open);
+    $child.on('mouseleave', close);
+  });
+});
+

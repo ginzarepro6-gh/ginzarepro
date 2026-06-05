@@ -1,0 +1,148 @@
+$(function () {
+  $('.hamburger').click(function () {
+    var hamburger_active =
+      $(this).attr('data-active') == 'true' ?
+        $('.hamburger,.sideNavi__menu').attr('data-active', 'false') :
+        $('.hamburger,.sideNavi__menu').attr('data-active', 'true');
+  });
+  $('.sideNavi__menu__lower__item').on('click', function () {
+    console.log('bang');
+    $('.hamburger,.sideNavi__menu').attr('data-active', 'false');
+  });
+
+  $(function () {
+    $(
+      '.contact--appointment__date1, .contact--appointment__date2 ,.contact--appointment__date3'
+    ).datepicker({
+      minDate: 1
+    });
+  });
+
+  $(document).ready(function () {
+    $('.mainVis__slider').slick({
+      vertical: true,
+      arrows: false,
+      autoplay: true,
+      dots: true
+    });
+
+    var windowWidth = $(window).width();
+    var windowSm = 768;
+    if (windowWidth <= windowSm) {
+      $('.sideNavi__menu__trigger').click(function () {
+        var hamburger_active =
+          $(this).attr('data-active') == 'true' ?
+            $(this).attr('data-active', 'false') :
+            $(this).attr('data-active', 'true');
+        $(this)
+          .children('.sideNavi__menu__lower')
+          .slideToggle(500);
+      });
+    }
+
+    var pagetop = $('.pagetop');
+    $(window).scroll(function () {
+      if ($(this).scrollTop() > 100) {
+        pagetop.fadeIn();
+      } else {
+        pagetop.fadeOut();
+      }
+    });
+    pagetop.click(function () {
+      $('body, html').animate(
+        {
+          scrollTop: 0
+        },
+        500
+      );
+      return false;
+    });
+  });
+
+  $('.checkList__list__item--question[data-toggle]').on('click', function () {
+    $(this)
+      .next()
+      .slideToggle();
+    if ($(this).attr('data-toggle') === 'true') {
+      $(this).attr('data-toggle', 'false');
+    } else {
+      $(this).attr('data-toggle', 'true');
+    }
+  });
+
+  $(window).on('load resize', function () {
+    $('.contents__img').each(function () {
+      var imageWrapWidth = $(this).width();
+      var imageElement = $(this).children('img');
+
+      if (imageElement.width() < imageWrapWidth) {
+        imageElement.css({
+          width: '100%',
+          height: 'auto'
+        });
+      } else {
+        imageElement.css({
+          width: 'auto',
+          height: '100%'
+        });
+      }
+    });
+  });
+});
+
+jQuery(document).ready(function ($) {
+  $('.Accordion_Child').hide();
+  $('.toggle_index .Accordion_Child').show();
+  $('.toggle_index .Accordion_Parent').addClass('active');
+  $('.Accordion_Parent').on('click', function () {
+    $(this).toggleClass('active').next('.Accordion_Child').stop().slideToggle('slow', function () {
+      //$(this).parent().toggleClass('active');
+    });
+    return false;
+  });
+});
+
+
+
+// このコードでは、サイドバーのスクロールを有効にしながらメニューのオーバーフローを処理するためのJavaScriptを提供します。
+// サイドバー全体がブラウザの高さを超えた場合、スクロールできるようにします。
+
+document.addEventListener('DOMContentLoaded', function () {
+  const sidebarWrap = document.querySelector('.sideNavi--wrap');
+
+  // スクロールイベントのリスナーを関数外に定義
+  function onScroll() {
+    const windowHeight = window.innerHeight;
+    const sidebarHeight = sidebarWrap.scrollHeight;
+    const scrollTop = window.scrollY;
+    const offset = Math.min(scrollTop, sidebarHeight - windowHeight);
+    sidebarWrap.style.top = `-${offset}px`;
+  }
+
+  // サイドバーのサイズがウィンドウの高さを超える場合にトップ位置を調整する
+  function adjustSidebarScroll() {
+    if (window.innerWidth >= 769) {
+      const windowHeight = window.innerHeight;
+      const sidebarHeight = sidebarWrap.scrollHeight;
+
+      if (sidebarHeight > windowHeight) {
+        // スクロールイベントのリスナーを追加
+        window.addEventListener('scroll', onScroll);
+      } else {
+        // スクロールイベントのリスナーを削除し、スタイルをリセット
+        window.removeEventListener('scroll', onScroll);
+        sidebarWrap.style.top = '0';
+      }
+    } else {
+      // ブラウザ幅が769px未満の場合はスタイルをリセットし、リスナーを削除
+      window.removeEventListener('scroll', onScroll);
+      sidebarWrap.style.top = '0';
+    }
+  }
+
+  // 初期状態を調整
+  adjustSidebarScroll();
+
+  // ウィンドウのリサイズ時に調整
+  window.addEventListener('resize', adjustSidebarScroll);
+});
