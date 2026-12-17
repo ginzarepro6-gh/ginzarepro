@@ -17,7 +17,7 @@
 
 - ブランド名：FemiCushion。別名：Femi Cushion、femicushion.com、フェミクッション
 - 国：United States と Canada。Peecは1問に1か国を割り当てるため、同じ質問を両国に登録する（例：50問 × 2か国 ＝ 100問）
-- 対象AI：米国・カナダでは ChatGPT と Google（AI Overviews／AI Mode）が中心。Perplexity も日本より使われている。ただし、Advanced で選べる3つのAIがアカウント全体で共通か、プロジェクトごとに選べるかは要確認（全体共通なら、日本向けの ChatGPT／AI Mode／Gemini のままにする）
+- 対象AI：米国・カナダでは ChatGPT と Google（AI Overviews／AI Mode）が中心。Perplexity も日本より使われている。ただし、Advanced で選べる3つのAIがアカウント全体で共通か、プロジェクトごとに選べるかは要確認（全体共通なら、日本向けの ChatGPT／AI Overviews／Gemini のままにする）
 
 ## 3. 固定の質問（英語、12問＋地域確認1問）
 
